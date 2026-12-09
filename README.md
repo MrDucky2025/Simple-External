@@ -3,7 +3,7 @@
 Hey there! I'm **Ente/Mr.Duckly** (0x0216 on Discord) 
 
 **Simple-External**
-This is External has WalkSpeed and Jumppower Undetected
+This is External has WalkSpeed and Jumppower, Gravity also is Undetected
 
 Working on **version-70bb79661b974de9**.  
 
