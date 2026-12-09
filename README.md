@@ -1,13 +1,12 @@
 # Simple-External
 
-Hey there! I'm **Ente** (ente0216 on Discord) 
+Hey there! I'm **Ente/Mr.Duckly** (0x0216 on Discord) 
 
 **Simple-External**
-This is External has WalkSpeed and Jumppower
+This is External has WalkSpeed and Jumppower Undetected
 
-Working on **version-31fc142272764f02**.  
+Working on **version-70bb79661b974de9**.  
 
 > ⚠️ If you use this source, please **give credit** to Me Thanks.  
-> ⚠️ Credits to **kitodoescode** For the Gravity Method.
 > 
-- Join Our Discord Server https://discord.gg/EqaRm2KqUk
+- Join My Discord Server https://discord.gg/getnvx
