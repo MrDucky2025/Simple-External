@@ -120,6 +120,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)Base\;$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -130,10 +131,18 @@
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="instance.hpp" />
-    <ClInclude Include="memory.hpp" />
-    <ClInclude Include="Offsets.hpp" />
-    <ClInclude Include="rbx.hpp" />
+    <ClInclude Include="Base\ImGui\helper.hpp" />
+    <ClInclude Include="Base\ImGui\render.hpp" />
+    <ClInclude Include="Base\ImGui\ui.hpp" />
+    <ClInclude Include="Base\Roblox\Features\core.hpp" />
+    <ClInclude Include="Base\Roblox\Features\humanoid.hpp" />
+    <ClInclude Include="Base\Roblox\Features\player.hpp" />
+    <ClInclude Include="Base\Roblox\Features\workspace.hpp" />
+    <ClInclude Include="Base\Roblox\instance.hpp" />
+    <ClInclude Include="Base\Memory\memory.hpp" />
+    <ClInclude Include="Base\Memory\ntdll.hpp" />
+    <ClInclude Include="Base\Roblox\Log.hpp" />
+    <ClInclude Include="Base\Roblox\Offsets.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

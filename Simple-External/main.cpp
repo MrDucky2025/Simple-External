@@ -1,23 +1,46 @@
 #include <iostream>
-#include "rbx.hpp"
+#include "ImGui/ui.hpp"
+#include <Roblox/Log.hpp>
 
 int main() {
-    if (!memory::attach(L"RobloxPlayerBeta.exe")) {
-        std::cout << "Failed to attach to Roblox.\n";
+    if (!memory::Attach(L"RobloxPlayerBeta.exe")) {
+        logger::info("roblox rejected us :(\n");
         return 1;
     }
 
-    std::cout << "Attached to Roblox successfully.\n";
+    if (!render::Init()) {
+        logger::info("render is fucked yay\n");
+        return 1;
+    }
 
-    rbx::set_walkspeed(100.0f);
-	std::cout << "Walkspeed set to 100.\n";
+    logger::info("it worked yay");
 
-	rbx::set_jumppower(200.0f);
-	std::cout << "Jump power set to 200.\n";
+    //logger::check("datamodel", rbx::GetDataModel().Valid());
+    //logger::check("players", rbx::GetService("Players").Valid());
+    //logger::check("workspace", rbx::GetService("Workspace").Valid());
+    //logger::check("localplayer", rbx::GetLocalPlayer().Valid());
+    //logger::check("humanoid", rbx::GetLocalHumanoid().Valid());
 
-	rbx::set_gravity(50.0f);
-	std::cout << "Gravity set to 50.\n";
+    MSG msg = {};
+    while (msg.message != WM_QUIT) {
+        while (PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE)) {
+            TranslateMessage(&msg);
+            DispatchMessage(&msg);
+        }
 
-    system("pause");
+        if (WaitForSingleObject(memory::handle, 0) == WAIT_OBJECT_0) {
+            MessageBoxA(0, "Roblox closed :(", "rip", MB_OK);
+            break;
+        }
+
+        if (GetAsyncKeyState(VK_INSERT) & 1)
+            ui::open = !ui::open;
+
+        render::BeginFrame();
+        ui::Draw();
+        render::EndFrame();
+    }
+
+    render::Shutdown();
     return 0;
 }
